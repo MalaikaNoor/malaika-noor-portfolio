@@ -1,0 +1,120 @@
+/* ==============================
+   PROFESSIONAL HIGHLIGHTS
+============================== */
+
+.highlights {
+  position: relative;
+  background: var(--near-black);
+  color: var(--champagne);
+  border-bottom: 1px solid rgba(185, 133, 124, 0.2);
+}
+
+.highlights-inner {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 34px 5.5%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+/* Individual highlight */
+
+.highlight-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center;
+  padding: 5px 24px;
+}
+
+/* Elegant vertical dividers */
+
+.highlight-item:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 5%;
+  height: 90%;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(185, 133, 124, 0.35),
+    transparent
+  );
+}
+
+/* Icon */
+
+.highlight-icon {
+  color: var(--champagne);
+  margin-bottom: 12px;
+}
+
+/* Editorial statistics */
+
+.highlight-value {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 3.2vw, 3.2rem);
+  font-weight: 400;
+  line-height: 1;
+  color: #D9A79D;
+  margin-bottom: 10px;
+
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.highlight-item:last-child .highlight-value {
+  font-size: clamp(1.5rem, 2.4vw, 2.4rem);
+}
+
+/* Supporting text */
+
+.highlight-label,
+.highlight-detail {
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  line-height: 1.6;
+  font-weight: 400;
+  color: var(--champagne);
+}
+
+.highlight-detail {
+  color: #D1B9B3;
+}
+
+/* Responsive highlights */
+
+@media (max-width: 768px) {
+  .highlights-inner {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 30px 6%;
+    row-gap: 30px;
+  }
+
+  .highlight-item {
+    padding: 12px;
+  }
+
+  .highlight-item:nth-child(2)::after {
+    display: none;
+  }
+
+  .highlight-value {
+    font-size: 2.4rem;
+  }
+
+  .highlight-item:last-child .highlight-value {
+    font-size: 1.7rem;
+  }
+
+  .highlight-label,
+  .highlight-detail {
+    font-size: 0.75rem;
+  }
+}

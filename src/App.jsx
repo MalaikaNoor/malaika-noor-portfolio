@@ -2,6 +2,9 @@
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import './App.css';
+import About from './components/About';
+import Highlights from './components/Highlights';
+import SelectedWork from './components/SelectedWork';
 
 function App() {
   return (
@@ -12,17 +15,12 @@ function App() {
       <main>
         <Hero />
 
-        <section id="about" className="section section-light">
-          <div className="container">
-            <p className="eyebrow">About Me</p>
+        <About />
 
-            <h2 style={{ fontSize: 'clamp(3rem, 6vw, 5rem)' }}>
-              I like figuring out what we're
-              <em> actually </em>
-              trying to solve.
-            </h2>
-          </div>
-        </section>
+        <Highlights />
+
+        <SelectedWork />
+
       </main>
 
     </div>
