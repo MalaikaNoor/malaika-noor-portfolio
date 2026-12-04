@@ -1,0 +1,274 @@
+
+/* ==============================
+   NOORLINE STUDIO FEATURE
+============================== */
+
+.noorline-feature {
+  position: relative;
+  background: var(--champagne);
+  color: var(--near-black);
+  overflow: hidden;
+}
+
+.noorline-inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: 46% 54%;
+  width: 100%;
+  min-height: 540px;
+  margin: 0 auto;
+}
+
+/* ==============================
+   EDITORIAL CONTENT
+============================== */
+
+.noorline-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 75px 6% 75px 12%;
+}
+
+.noorline-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #95645E;
+  margin-bottom: 24px;
+}
+
+.noorline-eyebrow span {
+  font-size: 0.75rem;
+}
+
+.noorline-content h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(3rem, 4.8vw, 5.5rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  margin-bottom: 28px;
+}
+
+.noorline-description {
+  max-width: 540px;
+  font-size: 0.9rem;
+  line-height: 1.85;
+}
+
+.noorline-description p {
+  margin-bottom: 16px;
+}
+
+.noorline-description strong {
+  font-weight: 600;
+}
+
+/* ==============================
+   FEATURE BUTTONS
+============================== */
+
+.noorline-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.noorline-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 12px 20px;
+  border: 1px solid transparent;
+  border-radius: 50px;
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition:
+    background var(--transition),
+    color var(--transition),
+    transform var(--transition);
+}
+
+.noorline-primary {
+  background: var(--black-cherry);
+  color: var(--champagne);
+}
+
+.noorline-primary:hover {
+  background: var(--dark-cherry);
+  transform: translateY(-2px);
+}
+
+.noorline-secondary {
+  border-color: var(--near-black);
+  color: var(--near-black);
+}
+
+.noorline-secondary:hover {
+  background: var(--near-black);
+  color: var(--champagne);
+  transform: translateY(-2px);
+}
+
+/* ==============================
+   EDITORIAL PHOTOGRAPHY
+============================== */
+
+.noorline-visual {
+  position: relative;
+  min-height: 540px;
+  overflow: hidden;
+  background: var(--champagne);
+}
+
+.noorline-visual img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.7s ease;
+}
+
+/* Seamless champagne image transition */
+
+.noorline-visual::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+
+  background: linear-gradient(
+    to right,
+    var(--champagne) 0%,
+    transparent 18%
+  );
+}
+
+.noorline-visual:hover img {
+  transform: scale(1.025);
+}
+
+/* ==============================
+   LARGE DESKTOP
+============================== */
+
+@media (min-width: 1600px) {
+  .noorline-content {
+    padding-left: max(
+      88px,
+      calc((100vw - 1424px) / 2)
+    );
+  }
+
+  .noorline-inner,
+  .noorline-visual {
+    min-height: 600px;
+  }
+}
+
+/* ==============================
+   TABLET
+============================== */
+
+@media (max-width: 1000px) {
+  .noorline-inner {
+    grid-template-columns: 50% 50%;
+    min-height: 480px;
+  }
+
+  .noorline-content {
+    padding: 50px 7% 50px 11%;
+  }
+
+  .noorline-content h2 {
+    font-size: clamp(2.8rem, 5vw, 4rem);
+  }
+
+  .noorline-visual {
+    min-height: 480px;
+  }
+
+  .noorline-visual::after {
+    background: linear-gradient(
+      to right,
+      var(--champagne),
+      transparent 12%
+    );
+  }
+
+  .noorline-actions {
+    align-items: flex-start;
+  }
+}
+
+/* ==============================
+   MOBILE
+============================== */
+
+@media (max-width: 768px) {
+  .noorline-inner {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .noorline-content {
+    padding: 50px 6% 35px;
+  }
+
+  .noorline-content h2 {
+    font-size: clamp(3rem, 10vw, 4rem);
+    margin-bottom: 24px;
+  }
+
+  .noorline-description {
+    max-width: 100%;
+  }
+
+  .noorline-visual {
+    min-height: 0;
+    aspect-ratio: 3 / 2;
+  }
+
+  .noorline-visual::after {
+    background: linear-gradient(
+      to bottom,
+      var(--champagne) 0%,
+      transparent 18%
+    );
+  }
+
+  .noorline-visual img {
+    object-position: center;
+  }
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .noorline-visual img,
+  .noorline-button {
+    transition: none;
+  }
+
+  .noorline-visual:hover img,
+  .noorline-button:hover {
+    transform: none;
+  }
+}

@@ -7,6 +7,7 @@ import SelectedWork from './components/SelectedWork';
 import Skills from './components/Skills';
 import Experience from './components/Experience';
 import QuoteBanner from './components/QuoteBanner';
+import NoorlineFeature from './components/NoorlineFeature';
 
 function App() {
   return (
@@ -28,6 +29,8 @@ function App() {
         <Experience />
 
         <QuoteBanner />
+
+        <NoorlineFeature />
 
       </main>
 
