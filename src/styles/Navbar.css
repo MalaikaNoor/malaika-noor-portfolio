@@ -1,0 +1,138 @@
+
+/* ==============================
+   NAVIGATION
+============================== */
+
+.navbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+}
+
+.navbar-inner {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 28px 5.5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+/* Personal wordmark */
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  letter-spacing: 0.22em;
+  white-space: nowrap;
+}
+
+.brand-line {
+  width: 50px;
+  height: 1px;
+  background: var(--rose-gold);
+  opacity: 0.5;
+}
+
+.brand-star {
+  color: var(--rose-gold);
+  font-size: 0.7rem;
+}
+
+/* Navigation links */
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.nav-links a {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: color var(--transition);
+}
+
+.nav-links a:hover {
+  color: var(--rose-gold);
+}
+
+.nav-contact {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 10px 22px;
+  border: 1px solid var(--rose-gold);
+  border-radius: 50px;
+  transition: background var(--transition);
+}
+
+.nav-contact:hover {
+  background: var(--dark-cherry);
+}
+
+.mobile-menu-toggle {
+  display: none;
+  background: transparent;
+  border: none;
+  color: var(--champagne);
+}
+
+/* Mobile navigation */
+
+@media (max-width: 1000px) {
+  .mobile-menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    padding: 32px;
+    background: var(--near-black);
+    border-bottom: 1px solid var(--border-subtle);
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .nav-links.nav-open {
+    display: flex;
+  }
+
+  .brand-line {
+    width: 25px;
+  }
+}
+
+.nav-links > a:first-child {
+  position: relative;
+}
+
+.nav-links > a:first-child::after {
+  content: '✦';
+  position: absolute;
+  bottom: -13px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 7px;
+  color: var(--rose-gold);
+}
+
+@media (max-width: 1000px) {
+  .nav-links > a:first-child::after {
+    display: none;
+  }
+}
