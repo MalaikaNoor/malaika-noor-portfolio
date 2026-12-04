@@ -6,6 +6,7 @@ import Highlights from './components/Highlights';
 import SelectedWork from './components/SelectedWork';
 import Skills from './components/Skills';
 import Experience from './components/Experience';
+import QuoteBanner from './components/QuoteBanner';
 
 function App() {
   return (
@@ -25,6 +26,8 @@ function App() {
         <Skills />
 
         <Experience />
+
+        <QuoteBanner />
 
       </main>
 
