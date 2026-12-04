@@ -1,6 +1,26 @@
+/* Smooth navigation */
+
+html {
+  scroll-behavior: smooth;
+}
+
 /* Portfolio application layout */
 
 .portfolio {
   width: 100%;
   min-height: 100vh;
+}
+
+/* Prevent fixed navigation from covering section headings */
+
+section[id] {
+  scroll-margin-top: 90px;
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

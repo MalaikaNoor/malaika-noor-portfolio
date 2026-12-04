@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { ArrowRight, Menu, X } from 'lucide-react';
 import '../styles/Navbar.css';
@@ -25,6 +24,7 @@ function Navbar() {
         </a>
 
         <button
+          type="button"
           className="mobile-menu-toggle"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label={menuOpen ? 'Close menu' : 'Open menu'}
